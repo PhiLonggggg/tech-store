@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Trang chủ</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <link rel="stylesheet" href="resources/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="bg-white head">
+        <div class="container d-flex justify-content-between align-items-center py-3">
+            <input type="checkbox" name="toggle" id="toggle">
+            <label for="toggle" class="fas fa-bars toggle-icon"></label>
+
+            <div class="d-flex align-items-center">
+                <a href="index.html"><img
+                        src="https://img.freepik.com/premium-vector/shopping-mall-logo-design_661182-163.jpg?w=1480"
+                        alt="logo" width="100px"></a>
+            </div>
+
+            <div class="menu-wrapper">
+                <ul class="nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#phone">
+                            <i class="fa-solid fa-tablet-screen-button"></i>
+                            Điện thoại
+                            <div class="underline"></div>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#laptop">
+                            <i class="fa-solid fa-laptop"></i>
+                            Laptop
+                            <div class="underline"></div>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#phukien">
+                            <i class="fa-solid fa-headphones"></i>
+                            Phụ kiện
+                            <div class="underline"></div>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#smartwatch">
+                            <i class="fa-solid fa-ticket"></i>
+                            Smartwatch
+                            <div class="underline"></div>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#tintuc">
+                            <i class="fa-solid fa-file"></i>
+                            Tin tức công nghệ
+                            <div class="underline"></div>
+                        </a>
+                    </li>
+                </ul>
+
+                <div class="contact">
+                    <span class="text-contact fw-semibold">
+                        <i class="fa-solid fa-phone" style="color: black"></i>
+                        <span class="hotline">1900 - 2323 - 85</span>
+                    </span>
+                    <div class="login d-inline-block ms-3">
+                        <!-- icon giỏ hàng (vẫn có thể mở modal) -->
+                        <a class="btn btn-primary btn-openModal"
+                            style="color: black; margin-right: 10px; background-color: white; border: none;" href="#"><i
+                                class="fa-solid fa-cart-shopping"></i></a>
+
+                        <!-- nút Đăng nhập -->
+                        <button class="btn btn-warning text-white btn-login" type="button">Đăng nhập</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Modal ĐĂNG NHẬP -->
+    <div class="modal fade" id="agencyModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="source-box w-100">
+                        <h5 class="card-title mb-0 text-center"><span class="title-form">FORM ĐĂNG NHẬP</span></h5>
+                    </div>
+                    <button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <form id="agencyForm">
+                    <div class="modal-body">
+                        <!-- chỗ hiển thị lỗi nếu có -->
+                        <div class="error-text text-danger mb-2"></div>
+
+                        <div class="row">
+                            <div class="col-sm-6 col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label f-w-500">Username<span class="required">*</span></label>
+                                    <input type="text" name="username" placeholder="Nhập Username"
+                                        class="form-control" />
+                                </div>
+                            </div>
+
+                            <div class="col-sm-6 col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label f-w-500">Password<span class="required">*</span></label>
+                                    <input type="password" name="password" placeholder="Nhập Password"
+                                        class="form-control" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-footer">
+                        <div class="text-end w-100">
+                            <input type="hidden" name="action" value="insert" />
+                            <button class="btn btn-outline-primary" type="button" data-bs-dismiss="modal">Hủy</button>
+                            <button class="btn btn-primary" type="submit">Đăng nhập</button>
+                        </div>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap bundle (chứa Popper) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Nếu bạn dùng jQuery cho phần khác, giữ; không bắt buộc để modal hoạt động -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <!-- Script: dùng API của Bootstrap 5 để mở modal -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const modalEl = document.getElementById('agencyModal');
+
+            function openLoginModal(ev) {
+                if (ev) ev.preventDefault();
+                // xóa text lỗi nếu có
+                document.querySelectorAll('.error-text').forEach(el => el.textContent = '');
+
+                // lấy instance đã có (nếu có) hoặc tạo mới
+                const bsModal = bootstrap.Modal.getInstance(modalEl) || new bootstrap.Modal(modalEl);
+                bsModal.show();
+            }
+
+            // Gán sự kiện cho cả 2 nút (icon giỏ hàng và nút Đăng nhập)
+            document.querySelectorAll('.btn-openModal, .btn-login').forEach(btn => {
+                btn.addEventListener('click', openLoginModal);
+            });
+
+            // (Tùy chọn) xử lý submit form demo — tránh reload trang
+            document.getElementById('agencyForm').addEventListener('submit', function (e) {
+                e.preventDefault();
+                // xử lý login ở đây...
+                // ví dụ: đóng modal sau khi login thành công
+                // const bsModal = bootstrap.Modal.getInstance(modalEl);
+                // bsModal.hide();
+            });
+        });
+    </script>
+
+
+    <!-- Banner -->
+
+    <section class="container my-4">
+        <div class="slide-wrapper">
+            <!-- Banner slide -->
+            <div class="slide-banner">
+                <img id="slideImage"
+                    src="https://cdn.hoanghamobile.vn/i/home/Uploads/2025/07/25/banner-laptop-msi-1200x200.png"
+                    alt="slide">
+            </div>
+
+            <!-- Nút điều hướng trái/phải -->
+            <div class="slide-nav left">
+                <i class="fa-solid fa-chevron-left"></i>
+            </div>
+            <div class="slide-nav right">
+                <i class="fa-solid fa-chevron-right"></i>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const slides = [
+            "https://cdn.hoanghamobile.vn/i/home/Uploads/2025/07/25/banner-laptop-msi-1200x200.png",
+            "https://cdn.hoanghamobile.vn/i/home/Uploads/2025/08/01/hoang-ha-1200x200.jpg"
+        ];
+
+        let currentSlide = 0;
+
+        function showSlide(index) {
+            const imgElement = document.getElementById('slideImage');
+            imgElement.src = slides[index];
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide(currentSlide);
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+            showSlide(currentSlide);
+        }
+
+        // Gọi hàm khi trang load lần đầu
+        document.addEventListener('DOMContentLoaded', function () {
+            showSlide(currentSlide);
+
+            // Gắn sự kiện click
+            document.querySelector('.slide-nav.left').addEventListener('click', prevSlide);
+            document.querySelector('.slide-nav.right').addEventListener('click', nextSlide);
+        });
+    </script>
+
+    <!-- Lựa chọn hãng -->
+    <section class="container place_phobien">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <div class="section-title">Lựa chọn hãng</div>
+        </div>
+        <div class="place">
+            <div style="border: 1px solid #e0e0e0; padding: 10px;">
+                <a href="#"><img
+                        src="https://cdn.hoanghamobile.vn/i/cat_logo_filter/Uploads/2022/09/07/logoooooooooooooooo.png"
+                        alt=""></a>
+            </div>
+            <div style="border: 1px solid #e0e0e0; padding: 10px;">
+                <a href="#"><img
+                        src="https://cdn.hoanghamobile.vn/i/cat_logo_filter/Uploads/2024/03/07/msi-logo-500x281-1.png"
+                        alt=""></a>
+            </div>
+            <div style="border: 1px solid #e0e0e0; padding: 10px;">
+                <a href="#"><img src="https://cdn.hoanghamobile.vn/i/cat_logo_filter/Uploads/2021/11/11/asu-logo.png"
+                        alt=""></a>
+            </div>
+            <div style="border: 1px solid #e0e0e0; padding: 10px;">
+                <a href="#"><img src="https://cdn.hoanghamobile.vn/i/cat_logo_filter/Uploads/2023/06/08/dell-logo.png"
+                        alt=""></a>
+            </div>
+            <div style="border: 1px solid #e0e0e0; padding: 10px;">
+                <a href="#"><img
+                        src="https://cdn.hoanghamobile.vn/i/cat_logo_filter/Uploads/2023/06/08/huawei-horizontal.png"
+                        alt=""></a>
+            </div>
+            <div style="border: 1px solid #e0e0e0; padding: 10px;">
+                <a href="#"><img
+                        src="https://cdn.hoanghamobile.vn/i/cat_logo_filter/Uploads/2022/05/30/logo-acer-inkythuatso-2-01-27-15-50-00.jpg"
+                        alt=""></a>
+            </div>
+            <div style="border: 1px solid #e0e0e0; padding: 10px;">
+                <a href="#"><img src="https://cdn.hoanghamobile.vn/i/cat_logo_filter/Uploads/2023/07/18/xiaomi-logo.png"
+                        alt=""></a>
+            </div>
+            <div style="border: 1px solid #e0e0e0; padding: 10px;">
+                <a href="#"><img
+                        src="https://cdn.hoanghamobile.vn/i/cat_logo_filter/Uploads/2020/11/07/logo-masstel1.png"
+                        alt=""></a>
+            </div>
+
+    </section>
+
+    <section class="web-body">
+        <!-- Điện thoại -->
+        <section class="container combo" id="phone">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div class="section-title">Điện thoại</div>
+                <a href="#" class="deal-link">Xem thêm →</a>
+            </div>
+
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="combo-card">
+                        <a href="#">
+                            <div class="combo-img">
+                                <img src="https://cdn.hoanghamobile.vn/default/Uploads/2025/07/29/o17p-purple-back1111.png;trim.threshold=80;trim.percentpadding=0.5;width=138;height=180;mode=pad;"
+                                    class="w-60">
+                                <div class="discount-badge">
+                                    <img class="discout-icon" src="resources/img/img_voucher.png" alt="">
+                                    <div class="discount-percent">
+                                        -40%
+                                    </div>
+                                </div>
+                                <div class="combo-stars">
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                </div>
+                            </div>
+                            <div class="combo-body">
+                                <p class="combo-title mb-1">Điện thoại Tecno Camon 40 (8GB+8GB/128GB)</p>
+
+                                <div class="mb-2 price">
+                                    <div>
+                                        <span class="original-price">3.863.000 VND</span><br>
+                                        <span>Từ</span><span class="combo-price"> 2.400.000 VND</span>
+                                    </div>
+                                    <div>
+                                        <button class="btn btn-order"><i class="fa-solid fa-cart-shopping"></i></button>
+                                    </div>
+
+                                </div>
+
+                            </div>
+                        </a>
+                    </div>
+
+                </div>
+
+                <div class="col-md-3">
+                    <div class="combo-card">
+                        <a href="#">
+                            <div class="combo-img">
+                                <img src="https://cdn.hoanghamobile.vn/default/Uploads/2025/01/06/oscal-tiger-12-thumb.png;trim.threshold=80;trim.percentpadding=0.5;width=138;height=180;mode=pad;"
+                                    class="w-60">
+                                <div class="discount-badge">
+                                    <img class="discout-icon" src="resources/img/img_voucher.png" alt="">
+                                    <div class="discount-percent">
+                                        -33%
+                                    </div>
+                                </div>
+                                <div class="combo-stars">
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                </div>
+                            </div>
+                            <div class="combo-body">
+                                <p class="combo-title mb-1">OSCAL TIGER 12 (8+8GB/128GB) có hỗ trợ NFC</p>
+
+                                <div class="mb-2 price">
+                                    <div>
+                                        <span class="original-price">2.990.000 VND</span><br>
+                                        <span>Từ</span><span class="combo-price"> 4.490.000 VND</span>
+                                    </div>
+                                    <div>
+                                        <button class="btn btn-order"><i class="fa-solid fa-cart-shopping"></i></button>
+                                    </div>
+
+                                </div>
+
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="combo-card">
+                        <a href="#">
+                            <div class="combo-img">
+                                <img src="https://cdn.hoanghamobile.vn/default/Uploads/2025/01/06/infinix-hot-50-thumb-ads.png;trim.threshold=80;trim.percentpadding=0.5;width=138;height=180;mode=pad;"
+                                    class="w-60">
+                                <div class="discount-badge">
+                                    <img class="discout-icon" src="resources/img/img_voucher.png" alt="">
+                                    <div class="discount-percent">
+                                        -40%
+                                    </div>
+                                </div>
+                                <div class="combo-stars">
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                </div>
+                            </div>
+                            <div class="combo-body">
+                                <p class="combo-title mb-1">Điện thoại Infinix Hot 50 (8+8GB/256GB)</p>
+
+                                <div class="mb-2 price">
+                                    <div>
+                                        <span class="original-price">3.863.000 VND</span><br>
+                                        <span>Từ</span><span class="combo-price"> 2.400.000 VND</span>
+                                    </div>
+                                    <div>
+                                        <button class="btn btn-order"><i class="fa-solid fa-cart-shopping"></i></button>
+                                    </div>
+
+                                </div>
+
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="combo-card">
+                        <a href="#">
+                            <div class="combo-img">
+                                <img src="https://cdn.hoanghamobile.vn/default/Uploads/2025/03/03/xiaomi-pad-7-1.png;trim.threshold=80;trim.percentpadding=0.5;width=138;height=180;mode=pad;"
+                                    class="w-60">
+                                <div class="discount-badge">
+                                    <img class="discout-icon" src="resources/img/img_voucher.png" alt="">
+                                    <div class="discount-percent">
+                                        -6%
+                                    </div>
+                                </div>
+                                <div class="combo-stars">
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                </div>
+                            </div>
+                            <div class="combo-body">
+                                <p class="combo-title mb-1">Máy tính bảng Xiaomi Pad 7 8GB/128GB</p>
+
+                                <div class="mb-2 price">
+                                    <div>
+                                        <span class="original-price">10.300.000 VND</span><br>
+                                        <span>Từ</span><span class="combo-price"> 9.690.000 VND</span>
+                                    </div>
+                                    <div>
+                                        <button class="btn btn-order"><i class="fa-solid fa-cart-shopping"></i></button>
+                                    </div>
+
+                                </div>
+
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- laptop -->
+        <section class="container combo" id="laptop">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div class="section-title">Laptop</div>
+                <a href="#" class="deal-link">Xem thêm →</a>
+            </div>
+
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="combo-card">
+                        <a href="#">
+                            <div class="combo-img">
+                                <img src="https://cdn.hoanghamobile.vn/default/Uploads/2025/01/03/e1504fa-nj454w-thumb-ads.gif;trim.threshold=80;trim.percentpadding=0.5;width=180;height=180;mode=pad;"
+                                    class="w-100">
+                                <div class="discount-badge">
+                                    <img class="discout-icon" src="resources/img/img_voucher.png" alt="">
+                                    <div class="discount-percent">
+                                        -40%
+                                    </div>
+                                </div>
+                                <div class="combo-stars">
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                </div>
+                            </div>
+                            <div class="combo-body">
+                                <p class="combo-title mb-1">Laptop MSI Modern 14 C7M-220VN (R5-7530U/8GB"
+                                    FHD/Windows 11)</p>
+
+                                <div class="mb-2 price">
+                                    <div>
+                                        <span class="original-price">3.863.000 VND</span><br>
+                                        <span>Từ</span><span class="combo-price"> 2.400.000 VND</span>
+                                    </div>
+                                    <div>
+                                        <button class="btn btn-order"><i class="fa-solid fa-cart-shopping"></i></button>
+                                    </div>
+
+                                </div>
+
+                            </div>
+                        </a>
+                    </div>
+
+                </div>
+
+                <div class="col-md-3">
+                    <div class="combo-card">
+                        <a href="#">
+                            <div class="combo-img">
+                                <img src="https://cdn.hoanghamobile.vn/default/Uploads/2025/03/25/fa506ncr-hn047w-thumb.png;trim.threshold=80;trim.percentpadding=0.5;width=180;height=180;mode=pad;"
+                                    class="w-100">
+                                <div class="discount-badge">
+                                    <img class="discout-icon" src="resources/img/img_voucher.png" alt="">
+                                    <div class="discount-percent">
+                                        -40%
+                                    </div>
+                                </div>
+                                <div class="combo-stars">
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                </div>
+                            </div>
+                            <div class="combo-body">
+                                <p class="combo-title mb-1">Máy Tính Bảng Lenovo Tab M11 4G/LTE (4GB/128GB) (ZADB0066VN)
+                                </p>
+
+                                <div class="mb-2 price">
+                                    <div>
+                                        <span class="original-price">3.863.000 VND</span><br>
+                                        <span>Từ</span><span class="combo-price"> 2.400.000 VND</span>
+                                    </div>
+                                    <div>
+                                        <button class="btn btn-order"><i class="fa-solid fa-cart-shopping"></i></button>
+                                    </div>
+
+                                </div>
+
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="combo-card">
+                        <a href="#">
+                            <div class="combo-img">
+                                <img src="https://cdn.hoanghamobile.vn/default/Uploads/2023/10/24/msi-modern-14-c7m-1.png;trim.threshold=80;trim.percentpadding=0.5;width=180;height=180;mode=pad;"
+                                    class="w-100">
+                                <div class="discount-badge">
+                                    <img class="discout-icon" src="resources/img/img_voucher.png" alt="">
+                                    <div class="discount-percent">
+                                        -40%
+                                    </div>
+                                </div>
+                                <div class="combo-stars">
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                </div>
+                            </div>
+                            <div class="combo-body">
+                                <p class="combo-title mb-1">Huawei MatePad 11.5" Papermatte Wifi 2025 8GB/256GB</p>
+
+                                <div class="mb-2 price">
+                                    <div>
+                                        <span class="original-price">3.863.000 VND</span><br>
+                                        <span>Từ</span><span class="combo-price"> 2.400.000 VND</span>
+                                    </div>
+                                    <div>
+                                        <button class="btn btn-order"><i class="fa-solid fa-cart-shopping"></i></button>
+                                    </div>
+
+                                </div>
+
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="combo-card">
+                        <a href="#">
+                            <div class="combo-img">
+                                <img src="https://cdn.hoanghamobile.vn/default/Uploads/2024/06/19/msi-thin-15-b12ucx-1419vn.png;trim.threshold=80;trim.percentpadding=0.5;width=180;height=180;mode=pad;"
+                                    class="w-100">
+                                <div class="discount-badge">
+                                    <img class="discout-icon" src="resources/img/img_voucher.png" alt="">
+                                    <div class="discount-percent">
+                                        -40%
+                                    </div>
+                                </div>
+                                <div class="combo-stars">
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                </div>
+                            </div>
+                            <div class="combo-body">
+                                <p class="combo-title mb-1">Laptop Asus Gaming Vivobook
+                                    (i5-12500H/16GB" WUXGA/Win11/Đen)</p>
+
+                                <div class="mb-2 price">
+                                    <div>
+                                        <span class="original-price">3.863.000 VND</span><br>
+                                        <span>Từ</span><span class="combo-price"> 2.400.000 VND</span>
+                                    </div>
+                                    <div>
+                                        <button class="btn btn-order"><i class="fa-solid fa-cart-shopping"></i></button>
+                                    </div>
+
+                                </div>
+
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Phụ kiện -->
+        <section class="container combo" id="phukien">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div class="section-title">Phụ kiện</div>
+                <a href="#" class="deal-link">Xem thêm →</a>
+            </div>
+
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="combo-card">
+                        <a href="#">
+                            <div class="combo-img">
+                                <img src="https://cdn.hoanghamobile.vn/default/Uploads/2024/11/13/o-cung-ssd-msi-spatium-m450-500gb-2.jpg;trim.threshold=80;trim.percentpadding=0.5;width=138;height=180;mode=pad;"
+                                    class="w-60">
+                                <div class="discount-badge">
+                                    <img class="discout-icon" src="resources/img/img_voucher.png" alt="">
+                                    <div class="discount-percent">
+                                        -40%
+                                    </div>
+                                </div>
+                                <div class="combo-stars">
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                </div>
+                            </div>
+                            <div class="combo-body">
+                                <p class="combo-title mb-1">Ổ cứng SSD MSI SPATIUM M450 500GB NVMe M.2 2280 PCIe</p>
+
+                                <div class="mb-2 price">
+                                    <div>
+                                        <span class="original-price">3.863.000 VND</span><br>
+                                        <span>Từ</span><span class="combo-price"> 2.400.000 VND</span>
+                                    </div>
+                                    <div>
+                                        <button class="btn btn-order"><i class="fa-solid fa-cart-shopping"></i></button>
+                                    </div>
+
+                                </div>
+
+                            </div>
+                        </a>
+                    </div>
+
+                </div>
+
+                <div class="col-md-3">
+                    <div class="combo-card">
+                        <a href="#">
+                            <div class="combo-img">
+                                <img src="https://cdn.hoanghamobile.vn/default/Uploads/2024/12/05/msi-forge-gk100-5.png;trim.threshold=80;trim.percentpadding=0.5;width=138;height=180;mode=pad;"
+                                    class="w-60">
+                                <div class="discount-badge">
+                                    <img class="discout-icon" src="resources/img/img_voucher.png" alt="">
+                                    <div class="discount-percent">
+                                        -40%
+                                    </div>
+                                </div>
+                                <div class="combo-stars">
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                </div>
+                            </div>
+                            <div class="combo-body">
+                                <p class="combo-title mb-1">Bàn phím cơ gaming MSI FORGE GK100</p>
+
+                                <div class="mb-2 price">
+                                    <div>
+                                        <span class="original-price">3.863.000 VND</span><br>
+                                        <span>Từ</span><span class="combo-price"> 2.400.000 VND</span>
+                                    </div>
+                                    <div>
+                                        <button class="btn btn-order"><i class="fa-solid fa-cart-shopping"></i></button>
+                                    </div>
+
+                                </div>
+
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="combo-card">
+                        <a href="#">
+                            <div class="combo-img">
+                                <img src="https://cdn.hoanghamobile.vn/default/Uploads/2024/12/05/msi-forge-gm100-5.png;trim.threshold=80;trim.percentpadding=0.5;width=138;height=180;mode=pad;"
+                                    class="w-60">
+                                <div class="discount-badge">
+                                    <img class="discout-icon" src="resources/img/img_voucher.png" alt="">
+                                    <div class="discount-percent">
+                                        -40%
+                                    </div>
+                                </div>
+                                <div class="combo-stars">
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                </div>
+                            </div>
+                            <div class="combo-body">
+                                <p class="combo-title mb-1">Chuột gaming có dây MSI FORGE GM100</p>
+
+                                <div class="mb-2 price">
+                                    <div>
+                                        <span class="original-price">3.863.000 VND</span><br>
+                                        <span>Từ</span><span class="combo-price"> 2.400.000 VND</span>
+                                    </div>
+                                    <div>
+                                        <button class="btn btn-order"><i class="fa-solid fa-cart-shopping"></i></button>
+                                    </div>
+
+                                </div>
+
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="combo-card">
+                        <a href="#">
+                            <div class="combo-img">
+                                <img src="https://cdn.hoanghamobile.vn/default/Uploads/2024/08/30/nb-g35-xam-1.png;trim.threshold=80;trim.percentpadding=0.5;width=138;height=180;mode=pad;"
+                                    class="w-60">
+                                <div class="discount-badge">
+                                    <img class="discout-icon" src="resources/img/img_voucher.png" alt="">
+                                    <div class="discount-percent">
+                                        -40%
+                                    </div>
+                                </div>
+                                <div class="combo-stars">
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                </div>
+                            </div>
+                            <div class="combo-body">
+                                <p class="combo-title mb-1">Giá đỡ màn hình máy tính North Bayou G45 Màu Đen</p>
+
+                                <div class="mb-2 price">
+                                    <div>
+                                        <span class="original-price">3.863.000 VND</span><br>
+                                        <span>Từ</span><span class="combo-price"> 2.400.000 VND</span>
+                                    </div>
+                                    <div>
+                                        <button class="btn btn-order"><i class="fa-solid fa-cart-shopping"></i></button>
+                                    </div>
+
+                                </div>
+
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Smartwatch -->
+        <section class="container combo" id="smartwatch">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div class="section-title">Smartwatch</div>
+                <a href="#" class="deal-link">Xem thêm →</a>
+            </div>
+
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="combo-card">
+                        <a href="#">
+                            <div class="combo-img">
+                                <img src="https://cdn.hoanghamobile.vn/i/previewV2/Uploads/2025/05/16/fit-4-blk-3.png"
+                                    class="w-100">
+                                <div class="discount-badge">
+                                    <img class="discout-icon" src="resources/img/img_voucher.png" alt="">
+                                    <div class="discount-percent">
+                                        -40%
+                                    </div>
+                                </div>
+                                <div class="combo-stars">
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                </div>
+                            </div>
+                            <div class="combo-body">
+                                <p class="combo-title mb-1">Đồng hồ thông minh Huawei Watch</p>
+
+                                <div class="mb-2 price">
+                                    <div>
+                                        <span class="original-price">3.863.000 VND</span><br>
+                                        <span>Từ</span><span class="combo-price"> 2.400.000 VND</span>
+                                    </div>
+                                    <div>
+                                        <button class="btn btn-order"><i class="fa-solid fa-cart-shopping"></i></button>
+                                    </div>
+
+                                </div>
+
+                            </div>
+                        </a>
+                    </div>
+
+                </div>
+
+                <div class="col-md-3">
+                    <div class="combo-card">
+                        <a href="#">
+                            <div class="combo-img">
+                                <img src="https://cdn.hoanghamobile.vn/i/previewV2/Uploads/2025/05/16/fit-4-pro-blk-3.png"
+                                    class="w-100">
+                                <div class="discount-badge">
+                                    <img class="discout-icon" src="resources/img/img_voucher.png" alt="">
+                                    <div class="discount-percent">
+                                        -40%
+                                    </div>
+                                </div>
+                                <div class="combo-stars">
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                </div>
+                            </div>
+                            <div class="combo-body">
+                                <p class="combo-title mb-1">Đồng hồ thông minh Huawei Watch</p>
+
+                                <div class="mb-2 price">
+                                    <div>
+                                        <span class="original-price">3.863.000 VND</span><br>
+                                        <span>Từ</span><span class="combo-price"> 2.400.000 VND</span>
+                                    </div>
+                                    <div>
+                                        <button class="btn btn-order"><i class="fa-solid fa-cart-shopping"></i></button>
+                                    </div>
+
+                                </div>
+
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="combo-card">
+                        <a href="#">
+                            <div class="combo-img">
+                                <img src="https://cdn.hoanghamobile.vn/i/previewV2/Uploads/2025/06/16/mkt-soc-black-product-image-left-30-en-jpg-800px-20250403.jpg"
+                                    class="w-100">
+                                <div class="discount-badge">
+                                    <img class="discout-icon" src="resources/img/img_voucher.png" alt="">
+                                    <div class="discount-percent">
+                                        -40%
+                                    </div>
+                                </div>
+                                <div class="combo-stars">
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                </div>
+                            </div>
+                            <div class="combo-body">
+                                <p class="combo-title mb-1">Đồng hồ thông minh Huawei Watch</p>
+
+                                <div class="mb-2 price">
+                                    <div>
+                                        <span class="original-price">3.863.000 VND</span><br>
+                                        <span>Từ</span><span class="combo-price"> 2.400.000 VND</span>
+                                    </div>
+                                    <div>
+                                        <button class="btn btn-order"><i class="fa-solid fa-cart-shopping"></i></button>
+                                    </div>
+
+                                </div>
+
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="combo-card">
+                        <a href="#">
+                            <div class="combo-img">
+                                <img src="https://cdn.hoanghamobile.vn/i/previewV2/Uploads/2025/03/21/dong-ho-dinh-vi-tre-em-myalo-k64-3.jpg"
+                                    class="w-100">
+                                <div class="discount-badge">
+                                    <img class="discout-icon" src="resources/img/img_voucher.png" alt="">
+                                    <div class="discount-percent">
+                                        -40%
+                                    </div>
+                                </div>
+                                <div class="combo-stars">
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                </div>
+                            </div>
+                            <div class="combo-body">
+                                <p class="combo-title mb-1">Đồng hồ định vị trẻ em myALO K64</p>
+
+                                <div class="mb-2 price">
+                                    <div>
+                                        <span class="original-price">3.863.000 VND</span><br>
+                                        <span>Từ</span><span class="combo-price"> 2.400.000 VND</span>
+                                    </div>
+                                    <div>
+                                        <button class="btn btn-order"><i class="fa-solid fa-cart-shopping"></i></button>
+                                    </div>
+
+                                </div>
+
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tin tức công nghệ -->
+        <section class="container tintuc" id="tintuc">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div class="section-title">Tin tức công nghệ</div>
+                <a href="#" class="deal-link">Xem thêm →</a>
+            </div>
+
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="tintuc-card">
+                        <div class="tintuc-img">
+                            <img src="https://cdn.hoanghamobile.vn/default/Uploads/2025/07/07/461x398-manlg-0707251.jpg;trim.threshold=0;trim.percentpadding=0;width=480;"
+                                class="w-100">
+
+                        </div>
+                        <div class="tintuc-body">
+                            <p class="tintuc-title mb-4">Tuần lễ màn hình LG – Đẹp từng Pixel, Deal từng giờ</p>
+                            <div class="tintuc-info mb-4">
+                                <span>Trải nghiệm hình ảnh mượt mà và sắc nét với màn hình LG UltraGear 27 inch, tần số
+                                    quét 180Hz, 1ms GtG – tối ưu cho game thủ và dân thiết kế.
+                                    Ưu đãi đặc biệt: Chỉ từ 2.280.000đ, hỗ trợ trả góp 0% lãi suất, tặng phiếu mua hàng
+                                    100.000đ.
+                                    Thanh toán qua TPBank EVO giảm thêm tới 500.000đ. Số lượng có hạn, nhanh tay sở hữu
+                                    ngay hôm nay! Tham gia ngay thôi nào!</span>
+                            </div>
+
+                            <a class="tintuc-more">
+                                <span>Đọc thêm</span>
+                            </a>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="tintuc-card">
+                        <div class="tintuc-img">
+                            <img src="https://cdn.hoanghamobile.vn/default/Uploads/2025/07/01/tv-xiaomi-a-461x398.jpg;trim.threshold=0;trim.percentpadding=0;width=480;"
+                                class="w-100">
+
+                        </div>
+                        <div class="tintuc-body">
+                            <p class="tintuc-title mb-4">Cùng Xiaomi tận hưởng mùa bóng đá</p>
+                            <div class="tintuc-info mb-4">
+                                <span>Hòa mình vào không khí sôi động của mùa giải với Xiaomi TV A Series và Xiaomi TV A
+                                    Pro Series, màn hình lớn từ 32" đến 75", độ phân giải 4K, công nghệ QLED và HDR, hỗ
+                                    trợ Dolby Audio, Google TV và Apple AirPlay.
+                                    Giá chỉ từ 3.990.000đ – biến phòng khách thành rạp chiếu bóng đá đỉnh cao ngay tại
+                                    nhà! Tham gia ngay thôi nào! Cùng Xiaomi tận hưởng mùa bóng đá</span>
+                            </div>
+
+                            <a class="tintuc-more">
+                                <span>Đọc thêm</span>
+                            </a>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="tintuc-card">
+                        <div class="tintuc-img">
+                            <img src="https://cdn.hoanghamobile.vn/default/Uploads/2025/07/08/xiaomi-band-10-tc-w_638875878252865578.jpg;trim.threshold=0;trim.percentpadding=0;width=480;"
+                                class="w-100">
+
+                        </div>
+                        <div class="tintuc-body">
+                            <p class="tintuc-title mb-4">Xiaomi Smart Band 10 – Chuẩn dáng, bật chất</p>
+                            <div class="tintuc-info mb-4">
+                                <span>Thiết kế tinh tế, nhiều màu sắc cá tính, màn hình AMOLED 1.62 inch sắc nét, Xiaomi
+                                    Smart Band 10 giúp bạn theo dõi sức khỏe toàn diện: đo nhịp tim, theo dõi giấc ngủ,
+                                    đếm bước chân, đo SpO₂ và hơn 100 chế độ luyện tập.
+                                    Giá cực tốt chỉ từ 970.000đ (khi mua kèm điện thoại hoặc máy tính bảng Xiaomi).
+                                    Người bạn đồng hành lý tưởng cho lối sống năng động.</span>
+                            </div>
+
+                            <a class="tintuc-more">
+                                <span>Đọc thêm</span>
+                            </a>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </section>
+
+
+    <script>
+        // Chọn btn stars-item sẽ đổi màu
+        const buttons = document.querySelectorAll('.stars-item');
+        buttons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Xoá class active ở tất cả button
+                buttons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+            });
+        });
+
+        //   Xoá quảng cáo
+        document.querySelector('.floating-qr .close-btn').addEventListener('click', function () {
+            document.querySelector('.floating-qr').style.display = 'none';
+        });
+    </script>
+
+    <div class="chatbot-container" id="chatbotContainer">
+        <div class="chatbot-header" id="chatbotHeader">
+            <div class="chatbot-title">Hỗ trợ & tư vấn</div>
+            <button class="minimize-button" id="minimizeButton">&ndash;</button>
+        </div>
+
+        <div class="chatbot-body" id="chatbotBody">
+            <div class="agent-info">
+                <div class="agent-avatar">H</div>
+                <div class="agent-details">
+                    <div class="agent-name">Hoàng Thị Loan</div>
+                    <div class="agent-role">Chuyên viên CSKH</div>
+                </div>
+                <div class="agent-emojis">
+                    <span>😊</span>
+                    <span>🙂</span>
+                </div>
+            </div>
+
+            <div class="welcome-message">
+                <div style="margin-top: 10px;"><img src="resources/img/chuyenvien.png" alt=""></div>
+                <p>Xin chào <strong>Quý khách!</strong></p>
+                <p>Em là <strong>Hoàng Thị Loan</strong>, chuyên viên chăm sóc khách hàng. Em có thể giúp gì được cho
+                    anh/
+                    chị ạ?</p>
+            </div>
+
+            <div class="tuvan">
+                <button class="start-chat-button">Chat ngay bây giờ</button>
+
+            </div>
+        </div>
+    </div>
+
+    <button class="open-chatbot-button" id="openChatbotButton" style="display: none;">
+        <div class="chatbot-title-minimized">Hỗ trợ & tư vấn</div>
+        <span class="minimize-icon-minimized">&ndash;</span>
+    </button>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const chatbotContainer = document.getElementById('chatbotContainer');
+            const minimizeButton = document.getElementById('minimizeButton');
+            const chatbotHeader = document.getElementById('chatbotHeader'); // Click header cũng thu nhỏ
+            const openChatbotButton = document.getElementById('openChatbotButton');
+
+            // Hàm để thu nhỏ chatbot
+            function minimizeChatbot() {
+                chatbotContainer.classList.add('minimized');
+                openChatbotButton.style.display = 'flex'; // Hiển thị nút "mở"
+                chatbotContainer.style.display = 'none'; // Ẩn hoàn toàn chatbot chính
+            }
+
+            // Hàm để mở rộng chatbot
+            function maximizeChatbot() {
+                chatbotContainer.classList.remove('minimized');
+                openChatbotButton.style.display = 'none'; // Ẩn nút "mở"
+                chatbotContainer.style.display = 'flex'; // Hiện chatbot chính
+            }
+
+            // Gắn sự kiện click cho nút minimize (dấu gạch ngang)
+            minimizeButton.addEventListener('click', minimizeChatbot);
+
+            // Gắn sự kiện click cho header để thu nhỏ (nếu muốn)
+            chatbotHeader.addEventListener('click', (event) => {
+                // Đảm bảo không kích hoạt khi click vào chính nút minimize
+                if (event.target !== minimizeButton && !minimizeButton.contains(event.target)) {
+                    minimizeChatbot();
+                }
+            });
+
+            // Gắn sự kiện click cho nút mở chatbot
+            openChatbotButton.addEventListener('click', maximizeChatbot);
+
+            // Khởi tạo trạng thái ban đầu: chatbot mở
+            maximizeChatbot();
+        });
+    </script>
+
+    <!-- Footer -->
+
+    <footer class="bg-light border-top mt-5">
+        <div class="container py-5 footer-title">
+            <!-- Icon hàng trên -->
+            <div class="row text-center mb-4 footer-1">
+                <div class="col-md-4 mb-3">
+                    <img src="resources/img/Frame 20.png" alt="">
+                </div>
+                <div class="col-md-4 mb-3">
+                    <img src="resources/img/Frame 21.png" alt="">
+                </div>
+                <div class="col-md-4 mb-3">
+                    <img src="resources/img/Frame 22.png" alt="">
+                </div>
+            </div>
+
+            <!-- Link hàng dưới -->
+            <div class="row text-start">
+                <div class="col-md-3 mb-3">
+                    <h6 class="fw-bold">Về Shopping Mall</h6>
+                    <ul class="list-unstyled small">
+                        <li><a href="#">Giới thiệu</a></li>
+                        <li><a href="#">Tin tức</a></li>
+                        <li><a href="#">Điều khoản dịch vụ</a></li>
+                        <li><a href="#">Tuyển dụng</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <h6 class="fw-bold">Dịch vụ liên kết</h6>
+                    <ul class="list-unstyled small">
+                        <li><a href="#">Tư vấn online</a></li>
+                        <li><a href="#">Đổi trả miễn phí</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <h6 class="fw-bold">Hướng dẫn & Chính sách</h6>
+                    <ul class="list-unstyled small">
+                        <li><a href="#">Chính sách bảo mật</a></li>
+                        <li><a href="#">Chính sách hủy hàng</a></li>
+                        <li><a href="#">Hướng dẫn dịch vụ</a></li>
+                        <li><a href="#">Hướng dẫn đặt hàng & thanh toán</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="mb-2">
+                        <select id="languageSelect" class="form-select form-select-sm">
+                            <option selected> Tiếng Việt - VND</option>
+                            <option> English - USD</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="subscribe" class="form-label fw-bold">Đăng ký nhận thông tin và ưu đãi</label>
+                        <div class="input-group input-group-sm">
+                            <input type="email" id="subscribe" class="form-control" placeholder="Email của bạn">
+                            <button class="btn btn-primary" type="button">➤</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Company info -->
+            <div class="row mt-4 small text-secondary">
+                <div class="col-md-9">
+                    <h6 class="text-primary fw-bold">Website đồ công nghệ Shopping Mall</h6>
+                    <p style="color: #333333">
+                        A: Đại học Huế, Việt Nam<br>
+                        E: cskh@hue.vn<br>
+                        T: (+84-24)37831800
+                    </p>
+                </div>
+
+                <div class="col-md-3">
+                    <h6 class="fw-bold">Tải App tại</h6>
+                    <div class="d-flex gap-2">
+                        <a href="#"><img src="resources/img/AppStore.png" alt="App Store"></a>
+                        <a href="#"><img src="resources/img/CHPlay.png" alt="Google Play"></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Copyright -->
+        <div class="bg-primary text-white text-center py-2">
+            <small>Copyright © 2025 Shopping Mall</small><br>
+            <a href="#" class="text-white text-decoration-none me-2"><span><i class="fa-brands fa-facebook"></i>
+                    Facebook</span></a>
+            <a href="#" class="text-white text-decoration-none me-2"><span><i class="fa-brands fa-instagram"></i>
+                    Instagram</span></a>
+            <a href="#" class="text-white text-decoration-none"><span><i class="fa-brands fa-youtube"></i>
+                    Youtube</span></a>
+        </div>
+    </footer>
+
+
+</body>
+
+</html>
